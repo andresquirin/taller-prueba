@@ -9,17 +9,26 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  /* Versión clara del manual de marca (sección 3) */
+  /* Versión clara del manual de marca (sección 3), por defecto */
   :root {
+    --fondo: #F3F5FC; --texto-boton: #FFFFFF;
     --papel: #FFFFFF; --panel: #F3F5FC; --panel-2: #E8EBF8; --linea: #D3D8EE;
     --texto: #0F1330; --texto-suave: #454C7A; --texto-tenue: #5F6690; --texto-sobre-oscuro: #FFFFFF;
     --azul-texto: #3550D6; --menta-texto: #087356; --durazno-texto: #A84A1A;
     --degradado: linear-gradient(135deg, #7B93FF, #43E0B6);
     --r-pequeno: 8px; --r-mediano: 14px; --r-grande: 18px; --r-pildora: 99px;
   }
+  /* Opción oscura (sección 2), solo en pantalla */
+  @media screen {
+    :root[data-tema="oscuro"] {
+      --fondo: #080B1A; --papel: #0F1330; --panel: #171C42; --panel-2: #1E2452; --linea: #2C3470;
+      --texto: #EEF0FF; --texto-suave: #A8AFD8; --texto-tenue: #7880B0; --texto-boton: #0B0F2A;
+      --azul-texto: #7B93FF; --menta-texto: #43E0B6; --durazno-texto: #FFB088;
+    }
+  }
   * { box-sizing: border-box; }
   body {
-    margin: 0; background: var(--panel); color: var(--texto);
+    margin: 0; background: var(--fondo); color: var(--texto);
     font: 400 17px/1.55 Figtree, "Segoe UI", system-ui, sans-serif;
   }
   main {
@@ -45,18 +54,22 @@
   th { background: var(--panel-2); font: 600 12px "JetBrains Mono", Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--texto-suave); }
   tr:last-child td { border-bottom: 0; }
   td.monto { text-align: right; font-variant-numeric: tabular-nums; }
-  .boton { display: inline-block; margin-top: 24px; background: var(--azul-texto); color: var(--texto-sobre-oscuro); font-weight: 600;
+  .boton { display: inline-block; margin-top: 24px; background: var(--azul-texto); color: var(--texto-boton); font-weight: 600;
     text-decoration: none; padding: 12px 22px; border-radius: var(--r-pildora); }
-  .boton:hover { background: var(--texto); }
+  .boton:hover { filter: brightness(1.12); }
+  .tema { position: absolute; top: 24px; right: 24px; background: var(--panel-2); color: var(--texto); border: 1px solid var(--linea);
+    border-radius: var(--r-pildora); font: 600 13px Figtree, "Segoe UI", system-ui, sans-serif; padding: 8px 14px; cursor: pointer; }
+  .tema:hover { border-color: var(--azul-texto); }
   footer { display: flex; justify-content: space-between; margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--linea);
     font: 400 12px "JetBrains Mono", Consolas, monospace; color: var(--texto-tenue); }
-  @media (max-width: 600px) { main { margin: 12px; padding: 32px 20px; } }
+  @media (max-width: 600px) { main { margin: 12px; padding: 64px 20px 32px; } .tema { top: 16px; right: 16px; } }
   @page { size: letter; margin: 0.75in; }
-  @media print { * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } body { background: var(--papel); } main { margin: 0; padding: 0; border: 0; max-width: none; } main::before { display: none; } }
+  @media print { * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } body { background: var(--papel); } main { margin: 0; padding: 0; border: 0; max-width: none; } main::before { display: none; } .tema { display: none; } }
 </style>
 </head>
 <body>
 <main>
+  <button class="tema" id="tema" type="button" aria-pressed="false">Versión oscura</button>
   <div class="eyebrow">Taller de prueba · IA aplicada a finanzas</div>
   <h1>Ordene sus gastos <span>con Claude</span></h1>
   <p class="lede">Página de prueba para ver cómo se entregan los materiales de un taller. Todo lo que aparece aquí es inventado.</p>
@@ -84,6 +97,18 @@
   <footer><span>Andrés Quirin · IA aplicada a finanzas</span><span>Página de prueba</span></footer>
 </main>
 <script>
+  const raiz = document.documentElement, boton = document.getElementById("tema");
+  function ponerTema(t) {
+    if (t === "oscuro") raiz.setAttribute("data-tema", "oscuro"); else raiz.removeAttribute("data-tema");
+    boton.textContent = t === "oscuro" ? "Versión clara" : "Versión oscura";
+    boton.setAttribute("aria-pressed", t === "oscuro");
+  }
+  let guardado = null; try { guardado = localStorage.getItem("tema"); } catch (e) {}
+  ponerTema(guardado === "oscuro" ? "oscuro" : "claro");
+  boton.addEventListener("click", () => {
+    const t = raiz.getAttribute("data-tema") === "oscuro" ? "claro" : "oscuro";
+    ponerTema(t); try { localStorage.setItem("tema", t); } catch (e) {}
+  });
   const datos = [
     ["2026-01-05","Proveedor A (ficticio)","Oficina","450.00"],
     ["2026-01-12","Proveedor B (ficticio)","Logística","1,200.00"],
