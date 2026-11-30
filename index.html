@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taller de prueba · Andrés Quirin</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* Versión clara del manual de marca (sección 3) */
+  :root {
+    --papel: #FFFFFF; --panel: #F3F5FC; --panel-2: #E8EBF8; --linea: #D3D8EE;
+    --texto: #0F1330; --texto-suave: #454C7A; --texto-tenue: #5F6690; --texto-sobre-oscuro: #FFFFFF;
+    --azul-texto: #3550D6; --menta-texto: #087356; --durazno-texto: #A84A1A;
+    --degradado: linear-gradient(135deg, #7B93FF, #43E0B6);
+    --r-pequeno: 8px; --r-mediano: 14px; --r-grande: 18px; --r-pildora: 99px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--panel); color: var(--texto);
+    font: 400 17px/1.55 Figtree, "Segoe UI", system-ui, sans-serif;
+  }
+  main {
+    max-width: 880px; margin: 32px auto; padding: 48px 40px; position: relative; overflow: hidden;
+    background: var(--papel); border: 1px solid var(--linea); border-radius: var(--r-grande);
+  }
+  /* Única franja de degradado, delgada, como acento del encabezado */
+  main::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--degradado); }
+  .eyebrow { font: 600 12px/1 "JetBrains Mono", Consolas, monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--menta-texto); }
+  h1, h2 { font-family: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif; letter-spacing: -0.02em; margin: 12px 0; }
+  h1 { font-weight: 800; font-size: clamp(32px, 5vw, 46px); line-height: 1.1; }
+  h1 span { color: var(--azul-texto); }
+  h2 { font-weight: 700; font-size: 24px; margin-top: 40px; }
+  .lede { color: var(--texto-suave); font-size: 19px; max-width: 640px; }
+  .etiqueta { display: inline-block; vertical-align: middle; margin-left: 8px; border: 1px solid var(--durazno-texto); color: var(--durazno-texto); border-radius: var(--r-pildora);
+    font: 600 12px/1 "JetBrains Mono", Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; padding: 6px 10px; }
+  .tarjeta { background: var(--panel); border: 1px solid var(--linea); border-radius: var(--r-mediano); padding: 22px 24px; margin-top: 16px; }
+  ol { margin: 0; padding-left: 22px; } li { margin: 8px 0; }
+  code { font-family: "JetBrains Mono", Consolas, monospace; font-size: 14px; background: var(--panel-2); border-radius: var(--r-pequeno); padding: 2px 7px; }
+  .tabla { overflow-x: auto; margin-top: 16px; border: 1px solid var(--linea); border-radius: var(--r-mediano); }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--linea); }
+  th { background: var(--panel-2); font: 600 12px "JetBrains Mono", Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--texto-suave); }
+  tr:last-child td { border-bottom: 0; }
+  td.monto { text-align: right; font-variant-numeric: tabular-nums; }
+  .boton { display: inline-block; margin-top: 24px; background: var(--azul-texto); color: var(--texto-sobre-oscuro); font-weight: 600;
+    text-decoration: none; padding: 12px 22px; border-radius: var(--r-pildora); }
+  .boton:hover { background: var(--texto); }
+  footer { display: flex; justify-content: space-between; margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--linea);
+    font: 400 12px "JetBrains Mono", Consolas, monospace; color: var(--texto-tenue); }
+  @media (max-width: 600px) { main { margin: 12px; padding: 32px 20px; } }
+  @page { size: letter; margin: 0.75in; }
+  @media print { * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } body { background: var(--papel); } main { margin: 0; padding: 0; border: 0; max-width: none; } main::before { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Taller de prueba · IA aplicada a finanzas</div>
+  <h1>Ordene sus gastos <span>con Claude</span></h1>
+  <p class="lede">Página de prueba para ver cómo se entregan los materiales de un taller. Todo lo que aparece aquí es inventado.</p>
+
+  <h2>Los datos <span class="etiqueta">Ejemplo · datos ficticios</span></h2>
+  <p class="lede">Doce gastos de una empresa que no existe, en quetzales.</p>
+  <div class="tabla">
+    <table>
+      <thead><tr><th>Fecha</th><th>Proveedor</th><th>Categoría</th><th style="text-align:right">Monto (Q)</th></tr></thead>
+      <tbody id="filas"></tbody>
+    </table>
+  </div>
+  <a class="boton" href="datos/gastos-ficticios.csv" download>Descargar los datos (CSV)</a>
+
+  <h2>Ejercicio 1</h2>
+  <div class="tarjeta">
+    <ol>
+      <li>Descargue el archivo y súbalo a Claude.</li>
+      <li>Pídale: <code>Agrupa estos gastos por categoría y por mes, y marca lo que se vea raro.</code></li>
+      <li>Revise usted lo que Claude marcó. Usted decide.</li>
+      <li>Pregunta para el grupo: ¿qué le pediría a Claude después?</li>
+    </ol>
+  </div>
+
+  <footer><span>Andrés Quirin · IA aplicada a finanzas</span><span>Página de prueba</span></footer>
+</main>
+<script>
+  const datos = [
+    ["2026-01-05","Proveedor A (ficticio)","Oficina","450.00"],
+    ["2026-01-12","Proveedor B (ficticio)","Logística","1,200.00"],
+    ["2026-01-19","Proveedor C (ficticio)","Representación","180.50"],
+    ["2026-02-02","Proveedor A (ficticio)","Oficina","390.00"],
+    ["2026-02-14","Proveedor D (ficticio)","Tecnología","2,100.00"],
+    ["2026-02-20","Proveedor B (ficticio)","Logística","1,350.00"],
+    ["2026-03-03","Proveedor C (ficticio)","Representación","95.00"],
+    ["2026-03-10","Proveedor D (ficticio)","Tecnología","2,100.00"],
+    ["2026-03-18","Proveedor E (ficticio)","Mercadeo","3,400.00"],
+    ["2026-04-01","Proveedor A (ficticio)","Oficina","4,500.00"],
+    ["2026-04-09","Proveedor B (ficticio)","Logística","1,280.00"],
+    ["2026-04-22","Proveedor D (ficticio)","Tecnología","2,100.00"]
+  ];
+  const tbody = document.getElementById("filas");
+  for (const [f, p, c, m] of datos) {
+    const tr = document.createElement("tr");
+    for (const [v, cls] of [[f], [p], [c], [m, "monto"]]) {
+      const td = document.createElement("td"); td.textContent = v; if (cls) td.className = cls; tr.appendChild(td);
+    }
+    tbody.appendChild(tr);
+  }
+</script>
+</body>
+</html>

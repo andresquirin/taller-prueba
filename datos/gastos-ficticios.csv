@@ -1,0 +1,13 @@
+fecha,proveedor,categoria,monto_gtq
+2026-01-05,Proveedor A (ficticio),Oficina,450.00
+2026-01-12,Proveedor B (ficticio),Logística,1200.00
+2026-01-19,Proveedor C (ficticio),Representación,180.50
+2026-02-02,Proveedor A (ficticio),Oficina,390.00
+2026-02-14,Proveedor D (ficticio),Tecnología,2100.00
+2026-02-20,Proveedor B (ficticio),Logística,1350.00
+2026-03-03,Proveedor C (ficticio),Representación,95.00
+2026-03-10,Proveedor D (ficticio),Tecnología,2100.00
+2026-03-18,Proveedor E (ficticio),Mercadeo,3400.00
+2026-04-01,Proveedor A (ficticio),Oficina,4500.00
+2026-04-09,Proveedor B (ficticio),Logística,1280.00
+2026-04-22,Proveedor D (ficticio),Tecnología,2100.00
